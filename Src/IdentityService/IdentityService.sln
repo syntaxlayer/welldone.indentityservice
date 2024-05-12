@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.Entities", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.Interfaces", "IdentityService.Interfaces\IdentityService.Interfaces.csproj", "{0DA39C73-1058-42EE-B797-ADD884617B21}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.DataAccess.Fake", "IdentityService.DataAccess.Fake\IdentityService.DataAccess.Fake.csproj", "{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -53,6 +55,10 @@ Global
 		{0DA39C73-1058-42EE-B797-ADD884617B21}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0DA39C73-1058-42EE-B797-ADD884617B21}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0DA39C73-1058-42EE-B797-ADD884617B21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -63,6 +69,7 @@ Global
 		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7} = {AC218097-3E30-4964-8A61-94DC319B342A}
 		{E99B3741-39E7-4054-8D2D-C21E1C1B350B} = {CD664CD0-C24A-4752-95DA-BDADC814078F}
 		{0DA39C73-1058-42EE-B797-ADD884617B21} = {CD664CD0-C24A-4752-95DA-BDADC814078F}
+		{C5AAF8E5-A855-4322-8F60-304CCA0D46C3} = {AC218097-3E30-4964-8A61-94DC319B342A}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {610014E9-5BCC-45EC-8357-AB4604DAFA4D}
