@@ -15,15 +15,17 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Tests", "Id
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityService.Infrastructure", "IdentityService.Infrastructure", "{AC218097-3E30-4964-8A61-94DC319B342A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.DataAccess.Postgress", "IdentityService.Infrastructure\DataAccess\IdentityService.DataAccess.Postgress\IdentityService.DataAccess.Postgress.csproj", "{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.DataAccess.Postgress", "IdentityService.Infrastructure\DataAccess\IdentityService.DataAccess.Postgress\IdentityService.DataAccess.Postgress.csproj", "{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityService.Core", "IdentityService.Core", "{CD664CD0-C24A-4752-95DA-BDADC814078F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.Entities", "IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj", "{E99B3741-39E7-4054-8D2D-C21E1C1B350B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Entities", "IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj", "{E99B3741-39E7-4054-8D2D-C21E1C1B350B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.Interfaces", "IdentityService.Interfaces\IdentityService.Interfaces.csproj", "{0DA39C73-1058-42EE-B797-ADD884617B21}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Interfaces", "IdentityService.Interfaces\IdentityService.Interfaces.csproj", "{0DA39C73-1058-42EE-B797-ADD884617B21}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.DataAccess.Fake", "IdentityService.DataAccess.Fake\IdentityService.DataAccess.Fake.csproj", "{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.DataAccess.Fake", "IdentityService.DataAccess.Fake\IdentityService.DataAccess.Fake.csproj", "{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}"
+EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{EA915EA8-9C64-4505-B422-AA1F46D99441}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -59,6 +61,10 @@ Global
 		{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C5AAF8E5-A855-4322-8F60-304CCA0D46C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA915EA8-9C64-4505-B422-AA1F46D99441}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA915EA8-9C64-4505-B422-AA1F46D99441}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA915EA8-9C64-4505-B422-AA1F46D99441}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA915EA8-9C64-4505-B422-AA1F46D99441}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
