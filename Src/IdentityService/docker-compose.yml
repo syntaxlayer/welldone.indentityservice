@@ -6,13 +6,18 @@ services:
     build:
       context: .
       dockerfile: IdentityService.Web/Dockerfile
-    ports:
-      - 5000:80
-      - "80"
+    # ports:
+    #   - 5000:80
+    #   - "80"
     depends_on:
       - postgres
     networks:
       - postgres
+    environment:
+        - ASPNETCORE_ENVIRONMENT=Development
+        - ASPNETCORE_HTTP_PORTS=8080
+    ports:
+        - "5000:8080"
 
   postgres:
     image: "postgres" # use latest official postgres version
