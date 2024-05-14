@@ -16,7 +16,9 @@ namespace IdentityService.DataAccess.Postgress.Repository
         }
         public async Task<Guid> Create(User entity)
         {
-            throw new NotImplementedException();
+            await _db.Users.AddAsync(entity);
+            await _db.SaveChangesAsync();
+            return entity.Id;
         }
 
         public async Task Delete(User entity)
@@ -24,9 +26,27 @@ namespace IdentityService.DataAccess.Postgress.Repository
             throw new NotImplementedException();
         }
 
-        public async Task<User> Get(IQuery<User> query)
+        public Task<User> Get(IQuery<User> query)
         {
-            throw new NotImplementedException();
+            var userQuery = _db.Users.AsQueryable();
+
+            if (query.Filter != null)
+            {
+                userQuery = userQuery.Where(query.Filter);
+            }
+
+            if (query.Offset > 0)
+            {
+                userQuery = userQuery.Skip(query.Offset);
+            }
+
+            if (query.Limit > 0)
+            {
+                userQuery = userQuery.Take(query.Limit);
+            }
+
+            // TODO решить что возвращать список или одну сущность, тогда лимит не нужен.
+            return Task.FromResult(userQuery.FirstOrDefault());
         }
 
         public async Task<User> GetById(Guid id)
