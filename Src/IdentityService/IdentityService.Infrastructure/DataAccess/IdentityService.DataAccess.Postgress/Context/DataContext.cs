@@ -16,14 +16,16 @@ namespace IdentityService.DataAccess.Postgress.Context
         {
             modelBuilder.Entity<User>().HasKey(x => x.Id);
             modelBuilder.Entity<User>().HasData(
-                  new User() { 
+                  new User()
+                  {
                       Id = new Guid("a24ab827-10a5-47bf-86bd-39adeb89b6c1"),
-                      UserName = "Admin", 
+                      UserName = "Admin",
                       Password = "Admin123",
-                      Role = "Administrator", 
+                      Role = "Administrator",
                       Email = "admin@gmail.com"
                   },
-                  new User() { 
+                  new User()
+                  {
                       Id = new Guid("a24ab827-10a5-47bf-86bd-39adeb89b6c2"),
                       UserName = "User",
                       Password = "User123",
