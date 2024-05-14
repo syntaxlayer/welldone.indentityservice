@@ -1,9 +1,9 @@
-using IdentityService.DataAccess.Fake;
 using IdentityService.Entities.Entites;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Web.Extensions;
 using Microsoft.EntityFrameworkCore;
 using IdentityService.DataAccess.Postgress.Context;
+using IdentityService.DataAccess.Postgress.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,7 +20,7 @@ builder.Services.AddDbContext<DataContext>(option =>
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddSingleton<IRepositoryBase<User, Guid>, FakeUserRepository>();
+builder.Services.AddScoped<IRepositoryBase<User, Guid>, UserRepository>();
 builder.Services.AddCustomJWTAuthentification(builder.Configuration);
 
 var app = builder.Build();

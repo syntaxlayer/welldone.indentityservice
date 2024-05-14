@@ -26,7 +26,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\IdentityService.DataAccess.Fake\IdentityService.DataAccess.Fake.csproj" />
     <ProjectReference Include="..\IdentityService.Infrastructure\DataAccess\IdentityService.DataAccess.Postgress\IdentityService.DataAccess.Postgress.csproj" />
     <ProjectReference Include="..\IdentityService.Interfaces\IdentityService.Interfaces.csproj" />
   </ItemGroup>
