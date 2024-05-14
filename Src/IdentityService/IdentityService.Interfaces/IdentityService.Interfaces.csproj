@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\IdentityService.Models\IdentityService.Models.csproj" />
+    <ProjectReference Include="..\IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj" />
   </ItemGroup>
 
 </Project>
