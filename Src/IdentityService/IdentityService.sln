@@ -1,0 +1,83 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34714.143
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Web", "IdentityService.Web\IdentityService.Web.csproj", "{D601306B-CA9B-4F4D-9D80-9EE4CFD2C03F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityService.UseCases", "IdentityService.UseCases", "{C6B15C18-ABDC-4023-A3DB-A75051A8BDC6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.UseCases", "IdentityService.UseCases\IdentityService.UseCases\IdentityService.UseCases.csproj", "{598F3BC5-3EA9-4AA9-A681-7E49A17EED55}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityService.Tests", "IdentityService.Tests", "{4B7E45F7-8BC6-46DA-A223-EFC7F2BC9EFC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Tests", "IdentityService.Tests\IdentityService.Tests\IdentityService.Tests.csproj", "{1E03FC19-2639-4CC0-8B7C-7F5A2C887493}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityService.Infrastructure", "IdentityService.Infrastructure", "{AC218097-3E30-4964-8A61-94DC319B342A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.DataAccess.Postgress", "IdentityService.Infrastructure\DataAccess\IdentityService.DataAccess.Postgress\IdentityService.DataAccess.Postgress.csproj", "{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityService.Core", "IdentityService.Core", "{CD664CD0-C24A-4752-95DA-BDADC814078F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Entities", "IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj", "{E99B3741-39E7-4054-8D2D-C21E1C1B350B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Interfaces", "IdentityService.Interfaces\IdentityService.Interfaces.csproj", "{0DA39C73-1058-42EE-B797-ADD884617B21}"
+EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{EA915EA8-9C64-4505-B422-AA1F46D99441}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.Models", "..\IdentityService.Models\IdentityService.Models.csproj", "{EAC76364-6494-4C74-A5F9-E6412D074044}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D601306B-CA9B-4F4D-9D80-9EE4CFD2C03F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D601306B-CA9B-4F4D-9D80-9EE4CFD2C03F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D601306B-CA9B-4F4D-9D80-9EE4CFD2C03F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D601306B-CA9B-4F4D-9D80-9EE4CFD2C03F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{598F3BC5-3EA9-4AA9-A681-7E49A17EED55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{598F3BC5-3EA9-4AA9-A681-7E49A17EED55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{598F3BC5-3EA9-4AA9-A681-7E49A17EED55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{598F3BC5-3EA9-4AA9-A681-7E49A17EED55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E99B3741-39E7-4054-8D2D-C21E1C1B350B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E99B3741-39E7-4054-8D2D-C21E1C1B350B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E99B3741-39E7-4054-8D2D-C21E1C1B350B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E99B3741-39E7-4054-8D2D-C21E1C1B350B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DA39C73-1058-42EE-B797-ADD884617B21}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DA39C73-1058-42EE-B797-ADD884617B21}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DA39C73-1058-42EE-B797-ADD884617B21}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DA39C73-1058-42EE-B797-ADD884617B21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA915EA8-9C64-4505-B422-AA1F46D99441}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA915EA8-9C64-4505-B422-AA1F46D99441}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA915EA8-9C64-4505-B422-AA1F46D99441}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA915EA8-9C64-4505-B422-AA1F46D99441}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EAC76364-6494-4C74-A5F9-E6412D074044}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EAC76364-6494-4C74-A5F9-E6412D074044}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EAC76364-6494-4C74-A5F9-E6412D074044}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EAC76364-6494-4C74-A5F9-E6412D074044}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{598F3BC5-3EA9-4AA9-A681-7E49A17EED55} = {C6B15C18-ABDC-4023-A3DB-A75051A8BDC6}
+		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493} = {4B7E45F7-8BC6-46DA-A223-EFC7F2BC9EFC}
+		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7} = {AC218097-3E30-4964-8A61-94DC319B342A}
+		{E99B3741-39E7-4054-8D2D-C21E1C1B350B} = {CD664CD0-C24A-4752-95DA-BDADC814078F}
+		{0DA39C73-1058-42EE-B797-ADD884617B21} = {CD664CD0-C24A-4752-95DA-BDADC814078F}
+		{EAC76364-6494-4C74-A5F9-E6412D074044} = {CD664CD0-C24A-4752-95DA-BDADC814078F}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {610014E9-5BCC-45EC-8357-AB4604DAFA4D}
+	EndGlobalSection
+EndGlobal
