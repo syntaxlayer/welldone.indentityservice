@@ -1,12 +1,13 @@
-﻿using IdentityService.DataAccess.Postgress.Repository;
+﻿using AutoMapper;
 using IdentityService.Entities.Entites;
 using IdentityService.Interfaces.DataAccessInterfaces;
+using IdentityService.UseCases;
 using IdentityService.Web.DtoModels;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Options;
-using Microsoft.AspNetCore.Authentication.OAuth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 using System.Security.Claims;
 
 namespace IdentityService.Web.Controllers
@@ -16,43 +17,40 @@ namespace IdentityService.Web.Controllers
     {
         private readonly IRepositoryBase<User, Guid> _db;
         private readonly AuthOptions _authOptions;
-        public UserController(IRepositoryBase<User, Guid> db, AuthOptions authOptions)
+        private readonly IMapper _mapper;
+        private readonly PasswordSecurityHandler _psm;
+
+        public UserController(IRepositoryBase<User, Guid> db, AuthOptions authOptions, IMapper mapper)
         {
             _db = db;
             _authOptions = authOptions;
+            _mapper = mapper;
+            _psm = new PasswordSecurityHandler();
         }
 
         [HttpGet("user/{id}")]
         [Authorize(Roles = "Administrator")]
-        public async Task<UserDto?> GetUser([FromRoute] Guid id)
+        public async Task<IActionResult> GetUser([FromRoute] Guid id)
         {
             var user = await _db.GetById(id);
-            return new UserDto
-            {
-                UserName = user.UserName,
-                Password = user.Password,
-                Role = user.Role,
-                Email = user.Email,
-            };
+            if(user == null) 
+                return BadRequest("Пользователь не найден");
+            return Ok(_mapper.Map<UserDto>(user));
         }
 
         [HttpPost("authorize")]
+        [AllowAnonymous]
         public async Task<ActionResult<string>> Token([FromBody] LogInUserDto user)
         {
             var identity = await GetIdentity(user);
             if (identity == null)
-            {
                 return BadRequest(new { errorText = "Invalid username or password." });
-            }
-
             var encodedJwt = TokenProducer.GetJWTToken(identity.Claims, _authOptions);
-
             var response = new
             {
                 token = encodedJwt,
                 username = identity.Name
             };
-
             return Ok(response);
         }
 
@@ -60,33 +58,20 @@ namespace IdentityService.Web.Controllers
         [Authorize(Roles = "Administrator")]
         public async Task<ActionResult<UserDto>> CreateUser([FromBody] SignUpUserDto user)
         {
-            var result =await _db.Get(new UserQuery { Filter = u => u.UserName == user.UserName });
-            if(result != null) 
+            var result = await _db.Get(new UserQuery { Filter = u => u.UserName == user.UserName });
+
+            if (result != null)
                 return BadRequest("Пользователь с таким именем уже существует");
 
-            //TODO Добавить валидацию данных
-            User newUser = new User
-            {
-                UserName = user.UserName,
-                Password = user.Password,
-                Email = user.Email,
-                Role = "User",
-            };
-            
+            var newUser = _mapper.Map<User>(user);
+            newUser.Salt = _psm.GetSalt();
+            newUser.PasswordHash = _psm.GetPasswordHash(newUser.Salt, user.Password);
+            newUser.IsActive = true;
+
             try
             {
-                //TODO нейминг, добвавить async
                 var UserId = await _db.Create(newUser);
-
-                UserDto newUserDto = new UserDto
-                {
-                    Id = UserId,
-                    UserName = user.UserName,
-                    Password = user.Password,
-                    Email = user.Email,
-                    Role = "User",
-                };
-
+                var newUserDto = _mapper.Map<UserDto>(newUser);
                 return Ok(newUserDto);
             }
             catch (Exception ex)
@@ -98,7 +83,7 @@ namespace IdentityService.Web.Controllers
         private async Task<ClaimsIdentity> GetIdentity(LogInUserDto user)
         {
             //TODO Добавить кеширование и проверки
-            var person = await _db.AuthorizeUser(user);
+            var person = await AuthorizeUser(user);
 
             if (person is null) return null!;
 
@@ -114,6 +99,21 @@ namespace IdentityService.Web.Controllers
             new ClaimsIdentity(claims, "Token", ClaimsIdentity.DefaultNameClaimType,
                 ClaimsIdentity.DefaultRoleClaimType);
             return claimsIdentity;
+        }
+
+        private async Task<JwtTokenDto?> AuthorizeUser(LogInUserDto user)
+        {
+            var entity = await _db.Get(new UserQuery { Filter = u => u.UserName == user.UserName });
+            if (entity == null || _psm.GetPasswordHash(user.Password, entity.Salt) != entity.PasswordHash)
+                return null;
+
+            return new JwtTokenDto
+            {
+                UserName = entity.UserName,
+                Email = entity.Email,
+                Id = entity.Id,
+                Role = entity.Role,
+            };
         }
     }
 }
