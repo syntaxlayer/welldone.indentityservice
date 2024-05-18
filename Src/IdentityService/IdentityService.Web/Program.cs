@@ -1,9 +1,10 @@
+using IdentityService.DataAccess.Postgress.Context;
+using IdentityService.DataAccess.Postgress.Repository;
 using IdentityService.Entities.Entites;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Web.Extensions;
+using IdentityService.Web.Mapper;
 using Microsoft.EntityFrameworkCore;
-using IdentityService.DataAccess.Postgress.Context;
-using IdentityService.DataAccess.Postgress.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +23,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IRepositoryBase<User, Guid>, UserRepository>();
 builder.Services.AddCustomJWTAuthentification(builder.Configuration);
-
+builder.Services.ConfigureMapper();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
