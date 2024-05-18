@@ -23,7 +23,11 @@ namespace IdentityService.DataAccess.Postgress.Repository
 
         public async Task Delete(User entity)
         {
-            throw new NotImplementedException();
+            var user = _db.Users.FirstOrDefault(u => u.Id == entity.Id);
+            if (user is null) return;
+            user.IsActive = false;
+            await _db.SaveChangesAsync();
+
         }
 
         public Task<User> Get(IQuery<User> query)
@@ -58,23 +62,6 @@ namespace IdentityService.DataAccess.Postgress.Repository
         public async Task<Guid> Update(User entity)
         {
             throw new NotImplementedException();
-        }
-
-        public async Task<JwtTokenDto?> AuthorizeUser(LogInUserDto user)
-        {
-            var entity = await _db.Users.FirstOrDefaultAsync(a => a.UserName == user.UserName);
-
-            if (entity != null && user.Password == entity.Password)
-            {
-                return new JwtTokenDto
-                {
-                    UserName = entity.UserName,
-                    Email = entity.Email,
-                    Id = entity.Id,
-                    Role = entity.Role,
-                };
-            }
-            return null;
         }
     }
 }
