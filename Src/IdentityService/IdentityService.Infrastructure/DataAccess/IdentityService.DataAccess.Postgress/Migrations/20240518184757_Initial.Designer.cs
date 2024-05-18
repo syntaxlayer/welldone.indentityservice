@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace IdentityService.DataAccess.Postgress.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240513182932_Initial")]
+    [Migration("20240518184757_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -35,11 +35,18 @@ namespace IdentityService.DataAccess.Postgress.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Password")
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Salt")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -56,16 +63,20 @@ namespace IdentityService.DataAccess.Postgress.Migrations
                         {
                             Id = new Guid("a24ab827-10a5-47bf-86bd-39adeb89b6c1"),
                             Email = "admin@gmail.com",
-                            Password = "Admin123",
+                            IsActive = true,
+                            PasswordHash = "qKsHCVxmj9xw8NXxQTbM+7oIHgArmo+g7kq36V2XFb4=",
                             Role = "Administrator",
+                            Salt = "RlooVG8iQKP645SkrEWN6g==",
                             UserName = "Admin"
                         },
                         new
                         {
                             Id = new Guid("a24ab827-10a5-47bf-86bd-39adeb89b6c2"),
                             Email = "user@gmail.com",
-                            Password = "User123",
+                            IsActive = true,
+                            PasswordHash = "aSAU+4Dqb/hh4QmFlfUxEYTxGPWivyVufvKZVJZpLlA=",
                             Role = "User",
+                            Salt = "Aj+9bk3PidngW6J5FCl5Gg==",
                             UserName = "User"
                         });
                 });
