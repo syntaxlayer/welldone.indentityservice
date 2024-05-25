@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using IdentityService.Entities.Entites;
 using IdentityService.Interfaces.DataAccessInterfaces;
+using IdentityService.Interfaces.MediatRInterfaces;
 using IdentityService.UseCases;
+using IdentityService.UseCases.Mediator;
 using IdentityService.Web.DtoModels;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Options;
@@ -18,20 +20,22 @@ namespace IdentityService.Web.Controllers
         private readonly AuthOptions _authOptions;
         private readonly IMapper _mapper;
         private readonly PasswordSecurityHandler _psm;
+        private readonly IMediator _mediator;
 
-        public UserController(IRepositoryBase<User, Guid> db, AuthOptions authOptions, IMapper mapper)
+        public UserController(IRepositoryBase<User, Guid> db, AuthOptions authOptions, IMapper mapper, IMediator mediator)
         {
             _db = db;
             _authOptions = authOptions;
             _mapper = mapper;
             _psm = new PasswordSecurityHandler();
+            _mediator = mediator;
         }
 
         [HttpGet("user/{id}")]
         [Authorize(Roles = "Administrator")]
         public async Task<ActionResult<UserDto>> GetUser([FromRoute] Guid id)
         {
-            var user = await _db.GetById(id);
+            var user = await _mediator.Send(new GetUserQuery(id));
             if(user is null) 
                 return BadRequest("Пользователь не найден");
             return Ok(_mapper.Map<UserDto>(user));

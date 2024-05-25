@@ -10,4 +10,8 @@
     <PackageReference Include="Microsoft.AspNetCore.Cryptography.KeyDerivation" Version="8.0.5" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\IdentityService.Interfaces\IdentityService.Interfaces.csproj" />
+  </ItemGroup>
+
 </Project>
