@@ -7,7 +7,6 @@ using IdentityService.Web.Extensions;
 using IdentityService.Web.Options;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Infrastructure;
 using System.Security.Claims;
 
 namespace IdentityService.Web.Controllers
@@ -30,17 +29,28 @@ namespace IdentityService.Web.Controllers
 
         [HttpGet("user/{id}")]
         [Authorize(Roles = "Administrator")]
-        public async Task<IActionResult> GetUser([FromRoute] Guid id)
+        public async Task<ActionResult<UserDto>> GetUser([FromRoute] Guid id)
         {
             var user = await _db.GetById(id);
-            if(user == null) 
+            if(user is null) 
                 return BadRequest("Пользователь не найден");
             return Ok(_mapper.Map<UserDto>(user));
         }
 
+        public async Task<IActionResult> DeleteUser([FromRoute] Guid id)
+        {
+            var user = await _db.GetById(id);
+            if(user is null)
+                return BadRequest("Пользователь не найден");
+            if (!user.IsActive)
+                return BadRequest("Пользователен уже удалён");
+            await _db.Delete(user);
+            return Ok($"Пользователь {user.UserName} успешно удалён");
+        }
+
         [HttpPost("authorize")]
         [AllowAnonymous]
-        public async Task<ActionResult<string>> Token([FromBody] LogInUserDto user)
+        public async Task<ActionResult<string>> GetToken([FromBody] LogInUserDto user)
         {
             var identity = await GetIdentity(user);
             if (identity == null)
@@ -68,6 +78,7 @@ namespace IdentityService.Web.Controllers
             newUser.PasswordHash = _psm.GetPasswordHash(newUser.Salt, user.Password);
             newUser.IsActive = true;
 
+            //TODO BadRequest vs Exception
             try
             {
                 var UserId = await _db.Create(newUser);
@@ -104,7 +115,8 @@ namespace IdentityService.Web.Controllers
         private async Task<JwtTokenDto?> AuthorizeUser(LogInUserDto user)
         {
             var entity = await _db.Get(new UserQuery { Filter = u => u.UserName == user.UserName });
-            if (entity == null || _psm.GetPasswordHash(user.Password, entity.Salt) != entity.PasswordHash)
+            var passwordHash = _psm.GetPasswordHash(user.Password, entity.Salt);
+            if (entity == null || passwordHash  != entity.PasswordHash)
                 return null;
 
             return new JwtTokenDto
