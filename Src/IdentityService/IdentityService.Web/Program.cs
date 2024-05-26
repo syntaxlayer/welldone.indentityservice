@@ -3,7 +3,7 @@ using IdentityService.DataAccess.Postgress.Repository;
 using IdentityService.Entities.Entites;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Interfaces.MediatRInterfaces;
-using IdentityService.UseCases.Mediator;
+using IdentityService.UseCases.Queries;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Mapper;
 using Microsoft.EntityFrameworkCore;

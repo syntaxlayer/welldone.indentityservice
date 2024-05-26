@@ -1,9 +1,10 @@
 ﻿using AutoMapper;
 using IdentityService.Entities.Entites;
 using IdentityService.Interfaces.DataAccessInterfaces;
-using IdentityService.Interfaces.MediatRInterfaces;
+using IdentityService.Interfaces.MediatorRInteraces;
 using IdentityService.UseCases;
 using IdentityService.UseCases.Mediator;
+using IdentityService.UseCases.Queries;
 using IdentityService.Web.DtoModels;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Options;
@@ -14,22 +15,18 @@ using System.Security.Claims;
 namespace IdentityService.Web.Controllers
 {
     [ApiController]
-    public class UserController : ControllerBase
+    public class UserController(
+        IRepositoryBase<User, Guid> db,
+        AuthOptions authOptions,
+        IMapper mapper,
+        IMediator mediator)
+        : ControllerBase
     {
-        private readonly IRepositoryBase<User, Guid> _db;
-        private readonly AuthOptions _authOptions;
-        private readonly IMapper _mapper;
-        private readonly PasswordSecurityHandler _psm;
-        private readonly IMediator _mediator;
-
-        public UserController(IRepositoryBase<User, Guid> db, AuthOptions authOptions, IMapper mapper, IMediator mediator)
-        {
-            _db = db;
-            _authOptions = authOptions;
-            _mapper = mapper;
-            _psm = new PasswordSecurityHandler();
-            _mediator = mediator;
-        }
+        private readonly IRepositoryBase<User, Guid> _db = db;
+        private readonly AuthOptions _authOptions = authOptions;
+        private readonly IMapper _mapper = mapper;
+        private readonly PasswordSecurityHandler _psm = new();
+        private readonly IMediator _mediator = mediator;
 
         [HttpGet("user/{id}")]
         [Authorize(Roles = "Administrator")]
@@ -43,8 +40,8 @@ namespace IdentityService.Web.Controllers
 
         public async Task<IActionResult> DeleteUser([FromRoute] Guid id)
         {
-            var user = await _db.GetById(id);
-            if(user is null)
+            var user = await _mediator.Send(new GetUserQuery(id));
+            if (user is null)
                 return BadRequest("Пользователь не найден");
             if (!user.IsActive)
                 return BadRequest("Пользователен уже удалён");

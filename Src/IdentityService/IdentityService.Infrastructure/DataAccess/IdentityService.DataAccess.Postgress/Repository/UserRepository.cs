@@ -30,7 +30,7 @@ namespace IdentityService.DataAccess.Postgress.Repository
 
         }
 
-        public Task<User> Get(IQuery<User> query)
+        public async Task<User> Get(IQuery<User> query)
         {
             var userQuery = _db.Users.AsQueryable();
 
@@ -50,7 +50,7 @@ namespace IdentityService.DataAccess.Postgress.Repository
             }
 
             // TODO решить что возвращать список или одну сущность, тогда лимит не нужен.
-            return Task.FromResult(userQuery.FirstOrDefault());
+            return await Task.FromResult(userQuery.FirstOrDefault());
         }
 
         public async Task<User> GetById(Guid id)
