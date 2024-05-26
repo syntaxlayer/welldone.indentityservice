@@ -5,5 +5,5 @@ namespace IdentityService.UseCases.Queries.GetByUserName;
 
 public class GetByUserNameUserQuery(string userName) : IRequest<User>
 {
-    public readonly string UserName = userName;
+    public required string UserName { get; set; } = userName;
 }

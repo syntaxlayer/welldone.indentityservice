@@ -5,5 +5,5 @@ namespace IdentityService.UseCases.Queries.GetById;
 
 public class GetUserQuery(Guid userId) : IRequest<User>
 {
-    public Guid UserId = userId;
+    public required Guid UserId { get; set; } = userId;
 }
