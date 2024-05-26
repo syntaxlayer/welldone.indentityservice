@@ -3,14 +3,14 @@ using IdentityService.Entities.Entites;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Interfaces.MediatorRInteraces;
 using IdentityService.UseCases;
-using IdentityService.UseCases.Mediator;
-using IdentityService.UseCases.Queries;
+using IdentityService.UseCases.Queries.GetById;
 using IdentityService.Web.DtoModels;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Options;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using IdentityService.UseCases.Queries.GetByUserName;
 
 namespace IdentityService.Web.Controllers
 {
@@ -69,7 +69,7 @@ namespace IdentityService.Web.Controllers
         [Authorize(Roles = "Administrator")]
         public async Task<ActionResult<UserDto>> CreateUser([FromBody] SignUpUserDto user)
         {
-            var result = await _db.Get(new UserQuery { Filter = u => u.UserName == user.UserName });
+            var result = await mediator.Send(new GetByUserNameUserQuery(user.UserName));
 
             if (result != null)
                 return BadRequest("Пользователь с таким именем уже существует");
@@ -116,16 +116,17 @@ namespace IdentityService.Web.Controllers
         private async Task<JwtTokenDto?> AuthorizeUser(LogInUserDto user)
         {
             var entity = await _db.Get(new UserQuery { Filter = u => u.UserName == user.UserName });
-            var passwordHash = _psm.GetPasswordHash(user.Password, entity.Salt);
-            if (entity == null || passwordHash  != entity.PasswordHash)
+            var x = entity.FirstOrDefault();
+            var passwordHash = _psm.GetPasswordHash(user.Password, x.Salt);
+            if (x == null || passwordHash  != x.PasswordHash)
                 return null;
 
             return new JwtTokenDto
             {
-                UserName = entity.UserName,
-                Email = entity.Email,
-                Id = entity.Id,
-                Role = entity.Role,
+                UserName = x.UserName,
+                Email = x.Email,
+                Id = x.Id,
+                Role = x.Role,
             };
         }
     }
