@@ -17,38 +17,33 @@ namespace IdentityService.UseCases.Mediator
         public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request)
         {
             var handlerType = typeof(IRequestHandler<,>).MakeGenericType(request.GetType(), typeof(TResponse));
-            dynamic handler = _serviceProvider.GetService(handlerType);
+            var handler = _serviceProvider.GetService(handlerType);
             if(handler == null)
             {
-                throw new InvalidOperationException("");
+                throw new InvalidOperationException($"Handler for '{request.GetType().Name}' not found.");
+            }
+            var method = handler.GetType().GetMethod("Handle");
+            if (method == null)
+            {
+                throw new InvalidOperationException($"Handle method not found for '{handlerType.Name}'.");
             }
 
-            return await handler.Handle((dynamic)request);
-        }
+            var task = (Task<TResponse>)method.Invoke(handler, new object[] { request });
 
-    }
-
-    public class GetUserQuery : IRequest<User>
-    {
-        public Guid UserId;
-        public GetUserQuery(Guid userId)
-        {
-            UserId = userId;
+            return await task;
         }
     }
 
-    public class GetUserQueryHandler : IRequestHandler<GetUserQuery, User>
+    public class GetUserQuery(Guid userId) : IRequest<User>
     {
-        private readonly IRepositoryBase<User, Guid> _repository;
+        public Guid UserId = userId;
+    }
 
-        public GetUserQueryHandler(IRepositoryBase<User, Guid> repository)
-        {
-            _repository = repository;
-        }
-
+    public class GetUserQueryHandler(IRepositoryBase<User, Guid> repository) : IRequestHandler<GetUserQuery, User>
+    {
         public async Task<User> Handle(GetUserQuery request)
         {
-            return await _repository.GetById(request.UserId);
+            return await repository.GetById(request.UserId);
         }
     }
 }
