@@ -1,4 +1,4 @@
-﻿using IdentityService.Entities.Entites;
+﻿using IdentityService.Entities;
 using System.Linq.Expressions;
 
 namespace IdentityService.Interfaces.DataAccessInterfaces

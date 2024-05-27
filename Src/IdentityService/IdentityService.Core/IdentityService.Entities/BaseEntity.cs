@@ -1,4 +1,4 @@
-﻿namespace IdentityService.Entities.Entites
+﻿namespace IdentityService.Entities
 {
     public class BaseEntity
     {

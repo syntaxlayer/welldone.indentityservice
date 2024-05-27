@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using IdentityService.Entities.Entites;
+using IdentityService.Entities;
 using IdentityService.Web.DtoModels;
 
 namespace IdentityService.Web.Mapper

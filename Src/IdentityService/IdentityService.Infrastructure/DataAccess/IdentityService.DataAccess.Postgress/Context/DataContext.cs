@@ -1,4 +1,4 @@
-﻿using IdentityService.Entities.Entites;
+﻿using IdentityService.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace IdentityService.DataAccess.Postgress.Context

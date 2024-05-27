@@ -1,10 +1,10 @@
 using IdentityService.DataAccess.Postgress.Context;
 using IdentityService.DataAccess.Postgress.Repository;
-using IdentityService.Entities.Entites;
+using IdentityService.Entities;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Interfaces.MediatorRInteraces;
-using IdentityService.UseCases.Queries.GetAll;
-using IdentityService.UseCases.Queries.GetById;
+using IdentityService.UseCases.UserQueries.GetAll;
+using IdentityService.UseCases.UserQueries.GetById;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Mapper;
 using Microsoft.EntityFrameworkCore;

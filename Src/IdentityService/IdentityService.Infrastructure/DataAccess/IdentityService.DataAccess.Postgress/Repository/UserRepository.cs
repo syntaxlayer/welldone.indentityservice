@@ -1,5 +1,5 @@
 ﻿using IdentityService.DataAccess.Postgress.Context;
-using IdentityService.Entities.Entites;
+using IdentityService.Entities;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Web.DtoModels;
 using Microsoft.EntityFrameworkCore;
