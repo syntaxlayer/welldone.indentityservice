@@ -1,16 +1,17 @@
 ﻿using AutoMapper;
-using IdentityService.Entities.Entites;
+using IdentityService.Entities;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Interfaces.MediatorRInteraces;
 using IdentityService.UseCases;
-using IdentityService.UseCases.Queries.GetById;
+using IdentityService.UseCases.UserQueries.GetById;
+using IdentityService.UseCases.UserQueries.GetByUserName;
 using IdentityService.Web.DtoModels;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Options;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using IdentityService.UseCases.Queries.GetByUserName;
+using IdentityService.UseCases.UserCommands.CreateUser;
 
 namespace IdentityService.Web.Controllers
 {
@@ -32,7 +33,7 @@ namespace IdentityService.Web.Controllers
         [Authorize(Roles = "Administrator")]
         public async Task<ActionResult<UserDto>> GetUser([FromRoute] Guid id)
         {
-            var user = await _mediator.Send(new GetUserQuery(id));
+            var user = await _mediator.Send(new GetUserQuery(){UserId = id});
             if(user is null) 
                 return BadRequest("Пользователь не найден");
             return Ok(_mapper.Map<UserDto>(user));
@@ -40,7 +41,7 @@ namespace IdentityService.Web.Controllers
 
         public async Task<IActionResult> DeleteUser([FromRoute] Guid id)
         {
-            var user = await _mediator.Send(new GetUserQuery(id));
+            var user = await _mediator.Send(new GetUserQuery(){UserId = id});
             if (user is null)
                 return BadRequest("Пользователь не найден");
             if (!user.IsActive)
@@ -69,27 +70,12 @@ namespace IdentityService.Web.Controllers
         [Authorize(Roles = "Administrator")]
         public async Task<ActionResult<UserDto>> CreateUser([FromBody] SignUpUserDto user)
         {
-            var result = await mediator.Send(new GetByUserNameUserQuery(user.UserName));
+            var result = await mediator.Send(new CreateUserCommand(){User = user});
 
-            if (result != null)
+            if (result == null!)
                 return BadRequest("Пользователь с таким именем уже существует");
 
-            var newUser = _mapper.Map<User>(user);
-            newUser.Salt = _psm.GetSalt();
-            newUser.PasswordHash = _psm.GetPasswordHash(newUser.Salt, user.Password);
-            newUser.IsActive = true;
-
-            //TODO BadRequest vs Exception
-            try
-            {
-                var UserId = await _db.Create(newUser);
-                var newUserDto = _mapper.Map<UserDto>(newUser);
-                return Ok(newUserDto);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            return Ok(mapper.Map<UserDto>(result));
         }
 
         private async Task<ClaimsIdentity> GetIdentity(LogInUserDto user)
@@ -104,7 +90,6 @@ namespace IdentityService.Web.Controllers
                     new Claim(ClaimsIdentity.DefaultNameClaimType, person.UserName),
                     new Claim(ClaimsIdentity.DefaultRoleClaimType, person.Role),
                     new Claim("ID", person.Id.ToString()),
-                    new Claim("Role", person.Role),
                     new Claim("EMail",person.Email)
                 };
             ClaimsIdentity claimsIdentity =
@@ -118,7 +103,7 @@ namespace IdentityService.Web.Controllers
             var entity = await _db.Get(new UserQuery { Filter = u => u.UserName == user.UserName });
             var x = entity.FirstOrDefault();
             var passwordHash = _psm.GetPasswordHash(user.Password, x.Salt);
-            if (x == null || passwordHash  != x.PasswordHash)
+            if (x == null! || passwordHash  != x.PasswordHash)
                 return null;
 
             return new JwtTokenDto
