@@ -1,7 +1,7 @@
-﻿using System.Security.Cryptography.X509Certificates;
-using IdentityService.Interfaces.MediatorRInteraces;
+﻿using IdentityService.Interfaces.MediatorRInteraces;
+using IdentityService.UseCases.Security.GetTheHash;
 
-namespace IdentityService.UseCases.Security;
+namespace IdentityService.UseCases.Security.GetHash;
 
 public class GetHashCommandHandler(HashProducer hp) : IRequestHandler<GetHashCommand, (string,string)>
 {
