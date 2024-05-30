@@ -1,25 +1,23 @@
 ﻿using AutoMapper;
-using IdentityService.Entities;
-using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Interfaces.MediatorRInteraces;
-using IdentityService.UseCases.Security;
-using IdentityService.UseCases.UserCommands.CreateUser;
+using IdentityService.UseCases.Security.GenerateHash;
 using IdentityService.UseCases.UserQueries.GetByUserName;
 using IdentityService.Web.DtoModels;
 
 namespace IdentityService.UseCases.Authorize.Commands;
 
-public class AuthorizeUserCommandHandler(IRepositoryBase<User, Guid> repository, IMapper mapper, IMediator mediator) : IRequestHandler<AuthorizeUserCommand, JwtTokenDto?>
+public class AuthorizeUserCommandHandler(IMapper mapper, IMediator mediator) : IRequestHandler<AuthorizeUserCommand, JwtTokenDto?>
 {
     public async Task<JwtTokenDto?> Handle(AuthorizeUserCommand request)
     {
+        if (string.IsNullOrEmpty(request.User.UserName) || string.IsNullOrEmpty(request.User.Password))
+            return null;
         var user = await mediator.Send(new GetByUserNameUserQuery() { UserName = request.User.UserName });
         if (user is null)
             return null;
-        (string Salt, string Hash) passwordHash = await mediator.Send(new GetHashCommand(){Password = request.User.Password });
-        if (passwordHash.Hash != user.PasswordHash)
+        var theHash = await mediator.Send(new GenerateHashCommand() { Password = request.User.Password, Salt = user.Salt });
+        if (theHash != user.PasswordHash)
             return null;
-
         return new JwtTokenDto
         {
             UserName = user.UserName,
@@ -28,5 +26,4 @@ public class AuthorizeUserCommandHandler(IRepositoryBase<User, Guid> repository,
             Role = user.Role,
         };
     }
-
 }

@@ -1,7 +1,7 @@
 ﻿using IdentityService.Interfaces.MediatorRInteraces;
 using IdentityService.Web.DtoModels;
 
-namespace IdentityService.UseCases.UserCommands.CreateUser;
+namespace IdentityService.UseCases.Authorize.Commands;
 
 public class AuthorizeUserCommand() : IRequest<JwtTokenDto?>
 {
