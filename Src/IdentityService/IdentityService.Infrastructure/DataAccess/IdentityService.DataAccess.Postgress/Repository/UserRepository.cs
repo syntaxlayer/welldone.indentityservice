@@ -1,7 +1,6 @@
 ﻿using IdentityService.DataAccess.Postgress.Context;
 using IdentityService.Entities;
 using IdentityService.Interfaces.DataAccessInterfaces;
-using IdentityService.Web.DtoModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace IdentityService.DataAccess.Postgress.Repository
@@ -15,13 +14,14 @@ namespace IdentityService.DataAccess.Postgress.Repository
             return entity.Id;
         }
 
+        //TODO rename to SoftDelete?
+
         public async Task Delete(User entity)
         {
             var user = db.Users.FirstOrDefault(u => u.Id == entity.Id);
             if (user is null) return;
             user.IsActive = false;
             await db.SaveChangesAsync();
-
         }
 
         public async Task<ICollection<User>> Get(IQuery<User> query)
