@@ -1,0 +1,43 @@
+﻿using AutoMapper;
+using IdentityService.Entities;
+using IdentityService.Interfaces.DataAccessInterfaces;
+using IdentityService.Interfaces.MediatorRInteraces;
+using IdentityService.Models.DtoModels;
+using IdentityService.UseCases.Security;
+using IdentityService.UseCases.UserQueries.GetByUserName;
+
+namespace IdentityService.UseCases.UserCommands.CreateUser;
+
+public class CreateUserCommandHandler(
+    IMediator mediator,
+    IMapper mapper,
+    IRepositoryBase<User, Guid> db) : IRequestHandler<CreateUserCommand, UserDto>
+{
+    public async Task<UserDto> Handle(CreateUserCommand request)
+    {
+        var user = await mediator.Send(
+            new GetByUserNameUserQuery()
+            {
+                UserName = request.User.UserName
+            });
+        if (user is not null)
+            return null!;
+
+        (string Salt, string Hash) password = await mediator.Send(
+            new GetHashCommand() { Password = request.User.Password });
+
+        User newUser = new User()
+        {
+            UserName = request.User.UserName,
+            Email = request.User.Email,
+            IsActive = true,
+            Role = "User",
+            PasswordHash = password.Hash,
+            Salt = password.Salt
+        };
+
+        newUser.Id = await db.Create(newUser);
+
+        return mapper.Map<UserDto>(newUser);
+    }
+}
