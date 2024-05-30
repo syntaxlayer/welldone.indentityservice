@@ -2,11 +2,11 @@
 {
     public class User : BaseEntity
     {
-        public string UserName { get; set; }
-        public string PasswordHash { get; set; }
-        public string Salt { get; set; }
-        public string Email { get; set; }
-        public string Role { get; set; }
-        public bool IsActive { get; set; }
+        public required string UserName { get; set; }
+        public required string PasswordHash { get; set; }
+        public required string Salt { get; set; }
+        public required string Email { get; set; }
+        public required string Role { get; set; }
+        public required bool IsActive { get; set; }
     }
 }

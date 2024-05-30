@@ -1,4 +1,4 @@
-﻿namespace IdentityService.Web.DtoModels
+﻿namespace IdentityService.Models.DtoModels
 {
     public class UserDto
     {
