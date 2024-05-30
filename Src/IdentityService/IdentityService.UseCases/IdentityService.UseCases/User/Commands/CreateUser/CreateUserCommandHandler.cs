@@ -3,7 +3,7 @@ using IdentityService.Entities;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Interfaces.MediatorRInteraces;
 using IdentityService.Models.DtoModels;
-using IdentityService.UseCases.Security;
+using IdentityService.UseCases.Security.GetTheHash;
 using IdentityService.UseCases.UserQueries.GetByUserName;
 
 namespace IdentityService.UseCases.UserCommands.CreateUser;
