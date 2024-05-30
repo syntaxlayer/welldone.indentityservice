@@ -4,7 +4,7 @@ using IdentityService.UseCases.Security.GenerateHash;
 using IdentityService.UseCases.UserQueries.GetByUserName;
 using IdentityService.Web.DtoModels;
 
-namespace IdentityService.UseCases.Authorize.Commands;
+namespace IdentityService.UseCases.Identity.Commands.Authorize;
 
 public class AuthorizeUserCommandHandler(IMapper mapper, IMediator mediator) : IRequestHandler<AuthorizeUserCommand, JwtTokenDto?>
 {
