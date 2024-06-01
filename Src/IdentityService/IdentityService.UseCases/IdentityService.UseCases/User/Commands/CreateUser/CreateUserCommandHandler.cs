@@ -37,6 +37,7 @@ public class CreateUserCommandHandler(
         };
 
         newUser.Id = await db.Create(newUser);
+
         if(newUser.Id == Guid.Empty)
             return null!;
 
