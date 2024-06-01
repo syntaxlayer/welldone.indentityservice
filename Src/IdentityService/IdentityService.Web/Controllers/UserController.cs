@@ -28,9 +28,11 @@ namespace IdentityService.Web.Controllers
             var user = await mediator.Send(new GetUserQuery(){UserId = id});
             if(user is null) 
                 return BadRequest("The user not found.");
-            return Ok(mediator.Map<UserDto>(user));
+            return Ok(mapper.Map<UserDto>(user));
         }
 
+        [HttpDelete("user/{id}")]
+        [Authorize(Roles = "Administrator")]
         public async Task<IActionResult> DeleteUser([FromRoute] Guid id)
         {
             var user = await mediator.Send(new GetUserQuery(){UserId = id});
