@@ -3,6 +3,6 @@ using IdentityService.Entities;
 
 namespace IdentityService.UseCases.UserQueries.GetAll;
 
-public class GetAllUserQuery() : IRequest<User>
+public class GetAllUserQuery() : IRequest<ICollection<User>>
 {
 }

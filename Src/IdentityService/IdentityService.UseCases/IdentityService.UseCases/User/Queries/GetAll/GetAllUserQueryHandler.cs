@@ -4,11 +4,11 @@ using IdentityService.Entities;
 
 namespace IdentityService.UseCases.UserQueries.GetAll;
 
-public class GetAllUserQueryHandler(IRepositoryBase<User, Guid> repository) : IRequestHandler<GetAllUserQuery, User>
+public class GetAllUserQueryHandler(IRepositoryBase<User, Guid> repository) : IRequestHandler<GetAllUserQuery, ICollection<User>>
 {
-    public async Task<User> Handle(GetAllUserQuery request)
+    public async Task<ICollection<User>> Handle(GetAllUserQuery request)
     {
-        var x = await repository.Get(new UserQuery() { Filter = _ => true, Limit = 1000 });
-        return x.FirstOrDefault();
+        var result = await repository.Get(new UserQuery() { Filter = _ => true, Limit = 1000 });
+        return result;
     }
 }
