@@ -21,12 +21,13 @@ namespace IdentityService.Web.Controllers
         IMediator mediator)
         : ControllerBase
     {
-        [HttpGet("users")]
-        [Authorize(Roles = "Administrator")]
+        [HttpGet("user")]
+        //[Authorize(Roles = "Administrator")]
         public async Task<ActionResult<ICollection<UserDto>>> GetAllUsers()
         {
             var users = await mediator.Send(new GetAllUsersQuery());
-            return Ok(mapper.Map<ICollection<UserDto>>(users));
+            var result = Ok(mapper.Map<ICollection<UserDto>>(users));
+            return result;
         }
 
         [HttpGet("user/{id}")]
@@ -35,7 +36,7 @@ namespace IdentityService.Web.Controllers
         {
             var user = await mediator.Send(new GetUserQuery(){UserId = id});
             if(user is null) 
-                return BadRequest("The user not found.");
+                return StatusCode( 404,"The user not found.");
             return Ok(mapper.Map<UserDto>(user));
         }
 
@@ -83,6 +84,5 @@ namespace IdentityService.Web.Controllers
             };
             return Ok(response);
         }
-
     }
 }
