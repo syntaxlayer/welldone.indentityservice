@@ -24,7 +24,7 @@ public class CreateUserCommandHandler(
             return null!;
 
         (string Salt, string Hash) password = await mediator.Send(
-            new GetHashCommand() { Password = request.User.Password });
+            new GetHashAndSaltCommand() { Password = request.User.Password });
 
         User newUser = new User()
         {

@@ -3,9 +3,9 @@ using IdentityService.UseCases.Security.GetTheHash;
 
 namespace IdentityService.UseCases.Security.GetHash;
 
-public class GetHashCommandHandler(HashProducer hp) : IRequestHandler<GetHashCommand, (string,string)>
+public class GetHashCommandHandler(HashProducer hp) : IRequestHandler<GetHashAndSaltCommand, (string,string)>
 {
-    public Task<(string, string)> Handle(GetHashCommand request)
+    public Task<(string, string)> Handle(GetHashAndSaltCommand request)
     {
         if (string.IsNullOrEmpty(request.Password))
             throw new ArgumentException("Invalid password");

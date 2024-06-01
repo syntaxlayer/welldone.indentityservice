@@ -6,6 +6,6 @@ namespace IdentityService.UseCases.UserQueries.GetAll;
 /// <summary>
 /// Get all users
 /// </summary>
-public class GetAllUserQuery() : IRequest<ICollection<User>>
+public class GetAllUsersQuery() : IRequest<ICollection<User>>
 {
 }
