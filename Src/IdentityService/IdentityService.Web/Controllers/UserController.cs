@@ -52,9 +52,10 @@ namespace IdentityService.Web.Controllers
             var result = await mediator.Send(new DeleteUserByIdCommand() { Id = id });
 
             if (result)
-                return StatusCode(500, "An error occurred while deleting the user.");
-            else
                 return Ok($"The user {user.UserName} has been deleted successfully.");
+            else
+                return StatusCode(500, "An error occurred while deleting the user.");
+
         }
 
         [HttpPost("user")]
