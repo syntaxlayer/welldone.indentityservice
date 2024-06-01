@@ -13,7 +13,7 @@ namespace IdentityService.Web.Mapper
                 .ForMember(x => x.PasswordHash, map => map.Ignore())
                 .ForMember(x => x.Salt, map => map.Ignore());
             CreateMap<User, UserDto>();
-
+            CreateMap<ICollection<User>, ICollection<UserDto>>();
         }
     }
 }

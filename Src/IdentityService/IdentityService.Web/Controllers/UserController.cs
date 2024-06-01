@@ -21,15 +21,12 @@ namespace IdentityService.Web.Controllers
         IMediator mediator)
         : ControllerBase
     {
-
-        [HttpGet("Users")]
+        [HttpGet("users")]
         [Authorize(Roles = "Administrator")]
-        public async Task<ActionResult<UserDto>> GetAllUsers()
+        public async Task<ActionResult<ICollection<UserDto>>> GetAllUsers()
         {
-            var user = await mediator.Send(new GetAllUsersQuery());
-            if (user is null)
-                return BadRequest("The user not found.");
-            return Ok(mapper.Map<UserDto>(user));
+            var users = await mediator.Send(new GetAllUsersQuery());
+            return Ok(mapper.Map<ICollection<UserDto>>(users));
         }
 
         [HttpGet("user/{id}")]
@@ -59,7 +56,7 @@ namespace IdentityService.Web.Controllers
                 return Ok($"The user {user.UserName} has been deleted successfully.");
         }
 
-        [HttpPost("CreateUser")]
+        [HttpPost("user")]
         [Authorize(Roles = "Administrator")]
         public async Task<ActionResult<UserDto>> CreateUser([FromBody] SignUpUserDto user)
         {
