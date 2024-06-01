@@ -1,5 +1,4 @@
-﻿using IdentityService.Entities;
-using System.Linq.Expressions;
+﻿using System.Linq.Expressions;
 
 namespace IdentityService.Interfaces.DataAccessInterfaces
 {
@@ -10,11 +9,4 @@ namespace IdentityService.Interfaces.DataAccessInterfaces
         public int Limit { get; set; }
     }
 
-    //TODO Убрать в отдельный класс
-    public class UserQuery : IQuery<User>
-    {
-        public Expression<Func<User, bool>> Filter { get; set; } 
-        public int Offset { get; set; }
-        public int Limit { get; set; }
-    }
 }
