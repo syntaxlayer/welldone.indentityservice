@@ -6,7 +6,7 @@ namespace IdentityService.DataAccess.Implemetation;
 
 public class UserQuery : IQuery<User>
 {
-    public Expression<Func<User, bool>> Filter { get; set; } 
+    public required Expression<Func<User, bool>> Filter { get; set; } 
     public int Offset { get; set; }
     public int Limit { get; set; }
 }
