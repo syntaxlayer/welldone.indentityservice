@@ -7,6 +7,6 @@
         public required string Salt { get; set; }
         public required string Email { get; set; }
         public required string Role { get; set; }
-        public required bool IsActive { get; set; }
+        public void ChangeStatus(EntityStatus status) => Status = status;
     }
 }

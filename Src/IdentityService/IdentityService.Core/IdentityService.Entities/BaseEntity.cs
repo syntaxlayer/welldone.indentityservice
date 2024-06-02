@@ -6,7 +6,7 @@ namespace IdentityService.Entities
     {
         public TId Id { get; set; }
         public List<TimeStamp> TimeStamp { get; } = [];
-
+        public EntityStatus Status { get; protected set; }
         public void AddTimeStamp(string initiator, ChangeStatus status)
         {
             var timeStamp = new TimeStamp()
