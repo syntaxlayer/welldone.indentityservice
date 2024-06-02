@@ -54,7 +54,8 @@ namespace IdentityService.DataAccess.Postgress.Repository
 
         public async Task<Guid> Update(User entity)
         {
-            throw new NotImplementedException();
+            db.Users.Update(entity);
+            return entity.Id;
         }
     }
 }
