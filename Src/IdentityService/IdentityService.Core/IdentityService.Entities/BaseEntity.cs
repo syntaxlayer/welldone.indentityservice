@@ -1,7 +1,21 @@
-﻿namespace IdentityService.Entities
+﻿using IdentityService.Interfaces.DataAccessInterfaces;
+
+namespace IdentityService.Entities
 {
-    public class BaseEntity
+    public class BaseEntity<TId> : ITrackable
     {
-        public Guid Id { get; set; }
+        public TId Id { get; set; }
+        public List<TimeStamp> TimeStamp { get; } = [];
+
+        public void AddTimeStamp(string initiator, ChangeStatus status)
+        {
+            var timeStamp = new TimeStamp()
+            {
+                Initiator = initiator,
+                Change = status,
+                ChangeTime = DateTime.UtcNow
+            };
+            TimeStamp.Add(timeStamp);
+        }
     }
 }

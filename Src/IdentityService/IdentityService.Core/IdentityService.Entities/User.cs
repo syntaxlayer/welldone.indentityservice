@@ -1,6 +1,6 @@
 ﻿namespace IdentityService.Entities
 {
-    public class User : BaseEntity
+    public class User : BaseEntity<Guid>
     {
         public required string UserName { get; set; }
         public required string PasswordHash { get; set; }
