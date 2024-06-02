@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IdentityService\IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj" />
+    <ProjectReference Include="..\IdentityService\IdentityService.Infrastructure\DataAccess\IdentityService.DataAccess.Postgress\IdentityService.DataAccess.Postgress.csproj" />
+    <ProjectReference Include="..\IdentityService\IdentityService.Interfaces\IdentityService.Interfaces.csproj" />
+  </ItemGroup>
+
+</Project>

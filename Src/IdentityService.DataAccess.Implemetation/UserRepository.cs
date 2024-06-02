@@ -3,7 +3,7 @@ using IdentityService.Entities;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace IdentityService.DataAccess.Postgress.Repository
+namespace IdentityService.DataAccess.Implemetation
 {
     public class UserRepository(DataContext db) : IRepositoryBase<User, Guid>
     {
