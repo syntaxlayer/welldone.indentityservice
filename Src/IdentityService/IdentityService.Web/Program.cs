@@ -1,6 +1,8 @@
+using IdentityService.DataAccess.Implemetation;
 using IdentityService.DataAccess.Postgress.Context;
 using IdentityService.Entities;
 using IdentityService.Interfaces.DataAccessInterfaces;
+using IdentityService.Interfaces.HttpContext;
 using IdentityService.Interfaces.MediatorRInteraces;
 using IdentityService.Models.DtoModels;
 using IdentityService.UseCases;
@@ -19,8 +21,8 @@ using IdentityService.Web.DtoModels;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Mapper;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 using System.Security.Claims;
-using IdentityService.DataAccess.Implemetation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,17 +31,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 var connectionString = builder.Configuration["ConnectionStrings:PostgresConnection"];
 builder.Services.AddDbContext<DataContext>(option =>
-{
     option.UseNpgsql(connectionString, optionBuilder =>
-        optionBuilder.MigrationsAssembly("IdentityService.DataAccess.Postgress"));
-});
-
+        optionBuilder.MigrationsAssembly("IdentityService.DataAccess.Postgress")));
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IRepositoryBase<User, Guid>, UserRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddTransient<HashProducer>();
+builder.Services.AddTransient<IUserContextService, UserContextService>();
 builder.Services.AddCustomJWTAuthentification(builder.Configuration);
 builder.Services.ConfigureMapper();
 builder.Services.AddScoped<IMediator, Mediator>();
@@ -53,6 +54,8 @@ builder.Services.AddTransient<IRequestHandler<GetIdentityCommand, ClaimsIdentity
 builder.Services.AddTransient<IRequestHandler<AuthorizeUserCommand, JwtTokenDto?>, AuthorizeUserCommandHandler>();
 builder.Services.AddTransient<IRequestHandler<CreateUserCommand, UserDto?>, CreateUserCommandHandler>();
 var app = builder.Build();
+
+DbInitializer.Initialize(app.Services);
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
