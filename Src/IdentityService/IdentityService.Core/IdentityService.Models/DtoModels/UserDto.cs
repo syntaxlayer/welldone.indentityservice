@@ -1,4 +1,6 @@
-﻿namespace IdentityService.Models.DtoModels
+﻿using IdentityService.Entities;
+
+namespace IdentityService.Models.DtoModels
 {
     public class UserDto
     {
@@ -6,6 +8,6 @@
         public string UserName { get; set; }        
         public string Email { get; set; }
         public string Role { get; set; }
-        public bool IsActive { get; set; }
+        public EntityStatus Status { get; set; }
     }
 }
