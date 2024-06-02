@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\IdentityService\IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj" />
     <ProjectReference Include="..\IdentityService\IdentityService.Infrastructure\DataAccess\IdentityService.DataAccess.Postgress\IdentityService.DataAccess.Postgress.csproj" />
     <ProjectReference Include="..\IdentityService\IdentityService.Interfaces\IdentityService.Interfaces.csproj" />
