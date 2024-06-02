@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace IdentityService.DataAccess.Postgress.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240518184757_Initial")]
+    [Migration("20240602170626_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -25,7 +25,7 @@ namespace IdentityService.DataAccess.Postgress.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("IdentityService.Entities.Entites.User", b =>
+            modelBuilder.Entity("IdentityService.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -57,28 +57,40 @@ namespace IdentityService.DataAccess.Postgress.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
 
-                    b.HasData(
-                        new
+            modelBuilder.Entity("IdentityService.Entities.User", b =>
+                {
+                    b.OwnsMany("IdentityService.Entities.TimeStamp", "TimeStamp", b1 =>
                         {
-                            Id = new Guid("a24ab827-10a5-47bf-86bd-39adeb89b6c1"),
-                            Email = "admin@gmail.com",
-                            IsActive = true,
-                            PasswordHash = "qKsHCVxmj9xw8NXxQTbM+7oIHgArmo+g7kq36V2XFb4=",
-                            Role = "Administrator",
-                            Salt = "RlooVG8iQKP645SkrEWN6g==",
-                            UserName = "Admin"
-                        },
-                        new
-                        {
-                            Id = new Guid("a24ab827-10a5-47bf-86bd-39adeb89b6c2"),
-                            Email = "user@gmail.com",
-                            IsActive = true,
-                            PasswordHash = "aSAU+4Dqb/hh4QmFlfUxEYTxGPWivyVufvKZVJZpLlA=",
-                            Role = "User",
-                            Salt = "Aj+9bk3PidngW6J5FCl5Gg==",
-                            UserName = "User"
+                            b1.Property<Guid>("UserId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("Change")
+                                .HasColumnType("integer");
+
+                            b1.Property<DateTimeOffset>("ChangeTime")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.Property<string>("Initiator")
+                                .IsRequired()
+                                .HasColumnType("text");
+
+                            b1.HasKey("UserId", "Id");
+
+                            b1.ToTable("Users");
+
+                            b1.ToJson("TimeStamp");
+
+                            b1.WithOwner()
+                                .HasForeignKey("UserId");
                         });
+
+                    b.Navigation("TimeStamp");
                 });
 #pragma warning restore 612, 618
         }
