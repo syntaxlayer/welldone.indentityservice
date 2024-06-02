@@ -9,7 +9,7 @@ public class GetByUserNameQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler
 {
     public async Task<User?> Handle(GetByUserNameUserQuery request)
     {
-        var x = await unitOfWork.Users.Get(new UserQuery() { Filter = u => u.UserName == request.UserName, Limit = 1000 });
-        return x.SingleOrDefault();
+        var result = await unitOfWork.Users.Get(new UserQuery() { Filter = u => u.UserName == request.UserName, Limit = 1000});
+        return result.SingleOrDefault();
     }
 }
