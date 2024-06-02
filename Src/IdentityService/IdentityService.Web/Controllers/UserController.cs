@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using IdentityService.Entities;
 using IdentityService.Interfaces.MediatorRInteraces;
 using IdentityService.Models.DtoModels;
 using IdentityService.UseCases.Identity.Commands.GetIdentity;
@@ -47,7 +48,7 @@ namespace IdentityService.Web.Controllers
             var user = await mediator.Send(new GetUserQuery(){UserId = id});
             if (user is null)
                 return NotFound("The user not found.");
-            if (!user.IsActive)
+            if (user.Status == EntityStatus.NotActive)
                 return NotFound("The user has already been deleted.");
             var result = await mediator.Send(new DeleteUserByIdCommand() { Id = id });
 

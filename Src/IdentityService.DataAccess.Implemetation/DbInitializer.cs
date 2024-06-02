@@ -38,7 +38,6 @@ namespace IdentityService.DataAccess.Implemetation
                         PasswordHash = "qKsHCVxmj9xw8NXxQTbM+7oIHgArmo+g7kq36V2XFb4=",
                         Role = "Administrator",
                         Email = "admin@gmail.com",
-                        IsActive = true,
                     },
                     new User
                     {
@@ -48,7 +47,6 @@ namespace IdentityService.DataAccess.Implemetation
                         Salt = "Aj+9bk3PidngW6J5FCl5Gg==",
                         Role = "User",
                         Email = "user@gmail.com",
-                        IsActive = true,
                     }
                 );
                 context.SaveChanges();

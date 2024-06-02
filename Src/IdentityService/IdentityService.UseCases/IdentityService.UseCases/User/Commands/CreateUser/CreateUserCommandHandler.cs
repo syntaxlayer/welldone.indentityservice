@@ -30,11 +30,11 @@ public class CreateUserCommandHandler(
         {
             UserName = request.User.UserName,
             Email = request.User.Email,
-            IsActive = true,
             Role = "User",
             PasswordHash = password.Hash,
             Salt = password.Salt
         };
+        newUser.ChangeStatus(EntityStatus.Active);
 
         newUser.Id = await unitOfWork.Users.Create(newUser);
         await unitOfWork.CompleteAsync();
