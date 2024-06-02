@@ -10,6 +10,11 @@ namespace IdentityService.DataAccess.Postgress.EntityConfiguration
         {
             //userConfiguration.ToTable("Users");
             userConfiguration.HasKey(u => u.Id);
+
+            userConfiguration.OwnsMany(user => user.TimeStamp, OwnedNavigationBuilder =>
+            {
+                OwnedNavigationBuilder.ToJson();
+            });
         }
     }
 }
