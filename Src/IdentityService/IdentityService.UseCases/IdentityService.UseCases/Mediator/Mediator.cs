@@ -1,6 +1,4 @@
 ﻿using IdentityService.Interfaces.MediatorRInteraces;
-using System.Net;
-using System.Threading.Tasks;
 
 namespace IdentityService.UseCases.Mediator
 {
