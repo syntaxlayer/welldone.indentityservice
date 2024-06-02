@@ -6,7 +6,7 @@ namespace IdentityService.UseCases.UserCommands.DeleteUser;
 
 public class DeleteUserByIdCommandHandler(
     IMediator mediator,
-    IRepositoryBase<Entities.User, Guid> db) : IRequestHandler<DeleteUserByIdCommand, bool>
+    IUnitOfWork unitOfWork) : IRequestHandler<DeleteUserByIdCommand, bool>
 {
     public async Task<bool> Handle(DeleteUserByIdCommand request)
     {
@@ -16,7 +16,8 @@ public class DeleteUserByIdCommandHandler(
         if (user is null)
             return false;
 
-        await db.Delete(user);
+        await unitOfWork.Users.Delete(user);
+        await unitOfWork.CompleteAsync();
 
         return true;
     }

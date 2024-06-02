@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\IdentityService.DataAccess.Implemetation\IdentityService.DataAccess.Implemetation.csproj" />
     <ProjectReference Include="..\..\IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj" />
     <ProjectReference Include="..\..\IdentityService.Interfaces\IdentityService.Interfaces.csproj" />
   </ItemGroup>

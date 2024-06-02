@@ -1,5 +1,4 @@
 using IdentityService.DataAccess.Postgress.Context;
-using IdentityService.DataAccess.Postgress.Repository;
 using IdentityService.Entities;
 using IdentityService.Interfaces.DataAccessInterfaces;
 using IdentityService.Interfaces.MediatorRInteraces;
@@ -21,6 +20,7 @@ using IdentityService.Web.Extensions;
 using IdentityService.Web.Mapper;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using IdentityService.DataAccess.Implemetation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,6 +38,7 @@ builder.Services.AddDbContext<DataContext>(option =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IRepositoryBase<User, Guid>, UserRepository>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddTransient<HashProducer>();
 builder.Services.AddCustomJWTAuthentification(builder.Configuration);
 builder.Services.ConfigureMapper();

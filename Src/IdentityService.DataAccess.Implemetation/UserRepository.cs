@@ -10,7 +10,6 @@ namespace IdentityService.DataAccess.Implemetation
         public async Task<Guid> Create(User entity)
         {
             await db.Users.AddAsync(entity);
-            await db.SaveChangesAsync();
             return entity.Id;
         }
 
@@ -21,7 +20,6 @@ namespace IdentityService.DataAccess.Implemetation
             var user = db.Users.FirstOrDefault(u => u.Id == entity.Id);
             if (user is null) return;
             user.IsActive = false;
-            await db.SaveChangesAsync();
         }
 
         public async Task<ICollection<User>> Get(IQuery<User> query)

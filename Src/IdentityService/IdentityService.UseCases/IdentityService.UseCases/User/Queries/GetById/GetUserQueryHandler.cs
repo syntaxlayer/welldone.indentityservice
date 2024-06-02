@@ -4,10 +4,10 @@ using IdentityService.Interfaces.MediatorRInteraces;
 
 namespace IdentityService.UseCases.UserQueries.GetById;
 
-public class GetUserQueryHandler(IRepositoryBase<User, Guid> repository) : IRequestHandler<GetUserQuery, User?>
+public class GetUserQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetUserQuery, User?>
 {
     public async Task<User?> Handle(GetUserQuery request)
     {
-        return await repository.GetById(request.UserId);
+        return await unitOfWork.Users.GetById(request.UserId);
     }
 }

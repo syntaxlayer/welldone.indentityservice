@@ -11,7 +11,7 @@ namespace IdentityService.UseCases.UserCommands.CreateUser;
 public class CreateUserCommandHandler(
     IMediator mediator,
     IMapper mapper,
-    IRepositoryBase<User, Guid> db) : IRequestHandler<CreateUserCommand, UserDto?>
+    IUnitOfWork unitOfWork) : IRequestHandler<CreateUserCommand, UserDto?>
 {
     public async Task<UserDto?> Handle(CreateUserCommand request)
     {
@@ -36,7 +36,8 @@ public class CreateUserCommandHandler(
             Salt = password.Salt
         };
 
-        newUser.Id = await db.Create(newUser);
+        newUser.Id = await unitOfWork.Users.Create(newUser);
+        await unitOfWork.CompleteAsync();
 
         if(newUser.Id == Guid.Empty)
             return null!;
