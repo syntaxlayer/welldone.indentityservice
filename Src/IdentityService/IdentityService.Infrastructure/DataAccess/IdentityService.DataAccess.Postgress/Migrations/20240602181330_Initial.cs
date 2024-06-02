@@ -21,7 +21,7 @@ namespace IdentityService.DataAccess.Postgress.Migrations
                     Salt = table.Column<string>(type: "text", nullable: false),
                     Email = table.Column<string>(type: "text", nullable: false),
                     Role = table.Column<string>(type: "text", nullable: false),
-                    IsActive = table.Column<bool>(type: "boolean", nullable: false),
+                    Status = table.Column<int>(type: "integer", nullable: false),
                     TimeStamp = table.Column<string>(type: "jsonb", nullable: true)
                 },
                 constraints: table =>

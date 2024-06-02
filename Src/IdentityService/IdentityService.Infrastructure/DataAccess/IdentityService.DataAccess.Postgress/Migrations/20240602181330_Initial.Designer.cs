@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace IdentityService.DataAccess.Postgress.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240602170626_Initial")]
+    [Migration("20240602181330_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -35,9 +35,6 @@ namespace IdentityService.DataAccess.Postgress.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("text");
@@ -49,6 +46,9 @@ namespace IdentityService.DataAccess.Postgress.Migrations
                     b.Property<string>("Salt")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
 
                     b.Property<string>("UserName")
                         .IsRequired()
