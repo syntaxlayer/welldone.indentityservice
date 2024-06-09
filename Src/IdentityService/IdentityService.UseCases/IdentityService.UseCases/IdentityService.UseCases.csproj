@@ -6,4 +6,15 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Cryptography.KeyDerivation" Version="8.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\IdentityService.DataAccess.Implemetation\IdentityService.DataAccess.Implemetation.csproj" />
+    <ProjectReference Include="..\..\IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj" />
+    <ProjectReference Include="..\..\IdentityService.Interfaces\IdentityService.Interfaces.csproj" />
+  </ItemGroup>
+
 </Project>

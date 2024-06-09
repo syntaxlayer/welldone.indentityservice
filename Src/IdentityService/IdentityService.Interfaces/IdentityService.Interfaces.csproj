@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\IdentityService.Models\IdentityService.Models.csproj" />
     <ProjectReference Include="..\IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj" />
+    <ProjectReference Include="..\IdentityService.Core\IdentityService.Models\IdentityService.Models.csproj" />
   </ItemGroup>
 
 </Project>

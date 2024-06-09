@@ -22,7 +22,7 @@ namespace IdentityService.DataAccess.Postgress.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("IdentityService.Entities.Entites.User", b =>
+            modelBuilder.Entity("IdentityService.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -32,13 +32,20 @@ namespace IdentityService.DataAccess.Postgress.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Password")
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<string>("Salt")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
 
                     b.Property<string>("UserName")
                         .IsRequired()
@@ -47,24 +54,40 @@ namespace IdentityService.DataAccess.Postgress.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
 
-                    b.HasData(
-                        new
+            modelBuilder.Entity("IdentityService.Entities.User", b =>
+                {
+                    b.OwnsMany("IdentityService.Entities.TimeStamp", "TimeStamp", b1 =>
                         {
-                            Id = new Guid("a24ab827-10a5-47bf-86bd-39adeb89b6c1"),
-                            Email = "admin@gmail.com",
-                            Password = "Admin123",
-                            Role = "Administrator",
-                            UserName = "Admin"
-                        },
-                        new
-                        {
-                            Id = new Guid("a24ab827-10a5-47bf-86bd-39adeb89b6c2"),
-                            Email = "user@gmail.com",
-                            Password = "User123",
-                            Role = "User",
-                            UserName = "User"
+                            b1.Property<Guid>("UserId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("Change")
+                                .HasColumnType("integer");
+
+                            b1.Property<DateTimeOffset>("ChangeTime")
+                                .HasColumnType("timestamp with time zone");
+
+                            b1.Property<string>("Initiator")
+                                .IsRequired()
+                                .HasColumnType("text");
+
+                            b1.HasKey("UserId", "Id");
+
+                            b1.ToTable("Users");
+
+                            b1.ToJson("TimeStamp");
+
+                            b1.WithOwner()
+                                .HasForeignKey("UserId");
                         });
+
+                    b.Navigation("TimeStamp");
                 });
 #pragma warning restore 612, 618
         }
