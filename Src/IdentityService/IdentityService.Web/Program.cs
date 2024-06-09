@@ -21,7 +21,6 @@ using IdentityService.Web.DtoModels;
 using IdentityService.Web.Extensions;
 using IdentityService.Web.Mapper;
 using Microsoft.EntityFrameworkCore;
-using System.Diagnostics;
 using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
