@@ -23,7 +23,7 @@ namespace IdentityService.Web.Controllers
         : ControllerBase
     {
         [HttpGet("user")]
-        //[Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator")]
         public async Task<ActionResult<ICollection<UserDto>>> GetAllUsers()
         {
             var users = await mediator.Send(new GetAllUsersQuery());
