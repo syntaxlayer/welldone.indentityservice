@@ -9,9 +9,9 @@ using IdentityService.UseCases.UserQueries.GetAll;
 using IdentityService.UseCases.UserQueries.GetById;
 using IdentityService.Web.DtoModels;
 using IdentityService.Web.Extensions;
-using IdentityService.Web.Options;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Identity.Configuration.Options;
 
 namespace IdentityService.Web.Controllers
 {

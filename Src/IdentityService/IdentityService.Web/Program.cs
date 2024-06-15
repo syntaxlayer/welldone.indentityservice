@@ -18,10 +18,10 @@ using IdentityService.UseCases.UserQueries.GetAll;
 using IdentityService.UseCases.UserQueries.GetById;
 using IdentityService.UseCases.UserQueries.GetByUserName;
 using IdentityService.Web.DtoModels;
-using IdentityService.Web.Extensions;
 using IdentityService.Web.Mapper;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using Identity.Configuration.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,7 +40,7 @@ builder.Services.AddScoped<IRepositoryBase<User, Guid>, UserRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddTransient<HashProducer>();
 builder.Services.AddTransient<IUserContextService, UserContextService>();
-builder.Services.AddCustomJWTAuthentification(builder.Configuration);
+builder.Services.AddJWTAuthentification();
 builder.Services.ConfigureMapper();
 builder.Services.AddScoped<IMediator, Mediator>();
 builder.Services.AddTransient<IRequestHandler<GetAllUsersQuery, ICollection<User>>, GetAllUserQueryHandler>();
