@@ -15,8 +15,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Tests", "Id
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityService.Infrastructure", "IdentityService.Infrastructure", "{AC218097-3E30-4964-8A61-94DC319B342A}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.DataAccess.Postgress", "IdentityService.Infrastructure\DataAccess\IdentityService.DataAccess.Postgress\IdentityService.DataAccess.Postgress.csproj", "{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IdentityService.Core", "IdentityService.Core", "{CD664CD0-C24A-4752-95DA-BDADC814078F}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Entities", "IdentityService.Core\IdentityService.Entities\IdentityService.Entities.csproj", "{E99B3741-39E7-4054-8D2D-C21E1C1B350B}"
@@ -27,7 +25,9 @@ Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-co
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.Models", "IdentityService.Core\IdentityService.Models\IdentityService.Models.csproj", "{57B9CEB1-DD80-46AF-85BC-E7FDE569E066}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityService.DataAccess.Implemetation", "..\IdentityService.DataAccess.Implemetation\IdentityService.DataAccess.Implemetation.csproj", "{E40D2CF3-F822-45AA-958C-12A022B58868}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.DataAccess.Postgress", "IdentityService.Infrastructure\DataAccess\DataAccess.Postgress\IdentityService.DataAccess.Postgress.csproj", "{0850B8F1-16CB-4CFC-A835-8DBE36D41F62}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityService.DataAccess.Implemetation", "IdentityService.Infrastructure\DataAccess\DataAccess.Implemetation\IdentityService.DataAccess.Implemetation.csproj", "{F8ECA0D6-504A-4F8A-8E18-A35881A0C5C6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -47,10 +47,6 @@ Global
 		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493}.Release|Any CPU.Build.0 = Release|Any CPU
-		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E99B3741-39E7-4054-8D2D-C21E1C1B350B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E99B3741-39E7-4054-8D2D-C21E1C1B350B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E99B3741-39E7-4054-8D2D-C21E1C1B350B}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -67,10 +63,14 @@ Global
 		{57B9CEB1-DD80-46AF-85BC-E7FDE569E066}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{57B9CEB1-DD80-46AF-85BC-E7FDE569E066}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{57B9CEB1-DD80-46AF-85BC-E7FDE569E066}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E40D2CF3-F822-45AA-958C-12A022B58868}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E40D2CF3-F822-45AA-958C-12A022B58868}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E40D2CF3-F822-45AA-958C-12A022B58868}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E40D2CF3-F822-45AA-958C-12A022B58868}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0850B8F1-16CB-4CFC-A835-8DBE36D41F62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0850B8F1-16CB-4CFC-A835-8DBE36D41F62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0850B8F1-16CB-4CFC-A835-8DBE36D41F62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0850B8F1-16CB-4CFC-A835-8DBE36D41F62}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8ECA0D6-504A-4F8A-8E18-A35881A0C5C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8ECA0D6-504A-4F8A-8E18-A35881A0C5C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8ECA0D6-504A-4F8A-8E18-A35881A0C5C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8ECA0D6-504A-4F8A-8E18-A35881A0C5C6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -78,11 +78,11 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{598F3BC5-3EA9-4AA9-A681-7E49A17EED55} = {C6B15C18-ABDC-4023-A3DB-A75051A8BDC6}
 		{1E03FC19-2639-4CC0-8B7C-7F5A2C887493} = {4B7E45F7-8BC6-46DA-A223-EFC7F2BC9EFC}
-		{B9BDE693-55D6-4225-9A36-0902F3F2FAA7} = {AC218097-3E30-4964-8A61-94DC319B342A}
 		{E99B3741-39E7-4054-8D2D-C21E1C1B350B} = {CD664CD0-C24A-4752-95DA-BDADC814078F}
 		{0DA39C73-1058-42EE-B797-ADD884617B21} = {CD664CD0-C24A-4752-95DA-BDADC814078F}
 		{57B9CEB1-DD80-46AF-85BC-E7FDE569E066} = {CD664CD0-C24A-4752-95DA-BDADC814078F}
-		{E40D2CF3-F822-45AA-958C-12A022B58868} = {AC218097-3E30-4964-8A61-94DC319B342A}
+		{0850B8F1-16CB-4CFC-A835-8DBE36D41F62} = {AC218097-3E30-4964-8A61-94DC319B342A}
+		{F8ECA0D6-504A-4F8A-8E18-A35881A0C5C6} = {AC218097-3E30-4964-8A61-94DC319B342A}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {610014E9-5BCC-45EC-8357-AB4604DAFA4D}
