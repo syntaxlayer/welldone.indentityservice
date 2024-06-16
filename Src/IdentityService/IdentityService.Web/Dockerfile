@@ -8,11 +8,16 @@ EXPOSE 8080
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
+COPY ["./nuget.config", "./nuget.config"]
 COPY ["IdentityService.Web/IdentityService.Web.csproj", "IdentityService.Web/"]
-COPY ["IdentityService.DataAccess.Fake/IdentityService.DataAccess.Fake.csproj", "IdentityService.DataAccess.Fake/"]
-COPY ["IdentityService.Core/IdentityService.Entities/IdentityService.Entities.csproj", "IdentityService.Core/IdentityService.Entities/"]
+COPY ["IdentityService.Web/IdentityService.Web.csproj", "IdentityService.Web/"]
 COPY ["IdentityService.Interfaces/IdentityService.Interfaces.csproj", "IdentityService.Interfaces/"]
-COPY ["IdentityService.Infrastructure/DataAccess/IdentityService.DataAccess.Postgress/IdentityService.DataAccess.Postgress.csproj", "IdentityService.Infrastructure/DataAccess/IdentityService.DataAccess.Postgress/"]
+COPY ["IdentityService.Core/IdentityService.Entities/IdentityService.Entities.csproj", "IdentityService.Core/IdentityService.Entities/"]
+COPY ["IdentityService.Core/IdentityService.Models/IdentityService.Models.csproj", "IdentityService.Core/IdentityService.Models/"]
+COPY ["IdentityService.UseCases/IdentityService.UseCases/IdentityService.UseCases.csproj", "IdentityService.UseCases/IdentityService.UseCases/"]
+COPY ["IdentityService.Infrastructure/DataAccess/DataAccess.Implemetation/IdentityService.DataAccess.Implemetation.csproj", "IdentityService.Infrastructure/DataAccess/DataAccess.Implemetation/"]
+COPY ["IdentityService.Infrastructure/DataAccess/DataAccess.Postgress/IdentityService.DataAccess.Postgress.csproj", "IdentityService.Infrastructure/DataAccess/DataAccess.Postgress/"]
+COPY ["packages/", "packages/"]
 RUN dotnet restore "./IdentityService.Web/IdentityService.Web.csproj"
 COPY . .
 WORKDIR "/src/IdentityService.Web"
