@@ -22,7 +22,7 @@ namespace IdentityService.Web.Controllers
         IMediator mediator)
         : ControllerBase
     {
-        [HttpGet("user")]
+        [HttpGet("users")]
         [Authorize(Roles = "Administrator")]
         public async Task<ActionResult<ICollection<UserDto>>> GetAllUsers()
         {
@@ -56,7 +56,6 @@ namespace IdentityService.Web.Controllers
                 return Ok($"The user {user.UserName} has been deleted successfully.");
             else
                 return StatusCode(500, "An error occurred while deleting the user.");
-
         }
 
         [HttpPost("user")]
