@@ -18,6 +18,7 @@ COPY ["IdentityService.UseCases/IdentityService.UseCases/IdentityService.UseCase
 COPY ["IdentityService.Infrastructure/DataAccess/DataAccess.Implemetation/IdentityService.DataAccess.Implemetation.csproj", "IdentityService.Infrastructure/DataAccess/DataAccess.Implemetation/"]
 COPY ["IdentityService.Infrastructure/DataAccess/DataAccess.Postgress/IdentityService.DataAccess.Postgress.csproj", "IdentityService.Infrastructure/DataAccess/DataAccess.Postgress/"]
 COPY ["packages/", "packages/"]
+
 RUN dotnet restore "./IdentityService.Web/IdentityService.Web.csproj"
 COPY . .
 WORKDIR "/src/IdentityService.Web"

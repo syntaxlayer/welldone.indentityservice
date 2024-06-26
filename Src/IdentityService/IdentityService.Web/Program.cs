@@ -22,8 +22,11 @@ using IdentityService.Web.Mapper;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Identity.Configuration.Extensions;
+using MassTransit;
 
 var builder = WebApplication.CreateBuilder(args);
+
+//builder.AddServiceDefaults();
 
 // Add services to the container.
 
@@ -32,6 +35,28 @@ var connectionString = builder.Configuration["ConnectionStrings:PostgresConnecti
 builder.Services.AddDbContext<DataContext>(option =>
     option.UseNpgsql(connectionString, optionBuilder =>
         optionBuilder.MigrationsAssembly("IdentityService.DataAccess.Postgress")));
+
+builder.Services.AddMassTransit(config =>
+{
+    config.SetKebabCaseEndpointNameFormatter();
+    //TODO: вынести в общий пакет
+    //var RabbitConfig = builder.Configuration.GetSection("RabbitMq");
+
+    config.UsingRabbitMq((context, config) =>
+    {
+
+        config.Host(new Uri(builder.Configuration["RabbitMq:Host"]!), config =>
+        {
+            config.Username(builder.Configuration["RabbitMq:Username"]!);
+            config.Password(builder.Configuration["RabbitMq:Password"]!);
+        });
+
+        config.ConfigureEndpoints(context);
+    });
+
+});
+
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -53,6 +78,8 @@ builder.Services.AddTransient<IRequestHandler<GetIdentityCommand, ClaimsIdentity
 builder.Services.AddTransient<IRequestHandler<AuthorizeUserCommand, JwtTokenDto?>, AuthorizeUserCommandHandler>();
 builder.Services.AddTransient<IRequestHandler<CreateUserCommand, UserDto?>, CreateUserCommandHandler>();
 var app = builder.Build();
+
+//app.MapDefaultEndpoints();
 
 DbInitializer.Initialize(app.Services);
 
