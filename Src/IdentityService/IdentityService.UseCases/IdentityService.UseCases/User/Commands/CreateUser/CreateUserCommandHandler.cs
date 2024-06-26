@@ -5,11 +5,14 @@ using IdentityService.Interfaces.MediatorRInteraces;
 using IdentityService.Models.DtoModels;
 using IdentityService.UseCases.Security.GetTheHash;
 using IdentityService.UseCases.UserQueries.GetByUserName;
+using MassTransit;
+using WellDode.MassTransitModels;
 
 namespace IdentityService.UseCases.UserCommands.CreateUser;
 
 public class CreateUserCommandHandler(
     IMediator mediator,
+    IPublishEndpoint publishEndpoint,
     IMapper mapper,
     IUnitOfWork unitOfWork) : IRequestHandler<CreateUserCommand, UserDto?>
 {
@@ -39,8 +42,10 @@ public class CreateUserCommandHandler(
         newUser.Id = await unitOfWork.Users.Create(newUser);
         await unitOfWork.CompleteAsync();
 
-        if(newUser.Id == Guid.Empty)
+        if (newUser.Id == Guid.Empty)
             return null!;
+
+        await publishEndpoint.Publish(new CreateUserMessage { Id = newUser.Id, Email = newUser.Email, Username = newUser.UserName });
 
         return mapper.Map<UserDto>(newUser);
     }
